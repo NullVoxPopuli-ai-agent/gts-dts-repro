@@ -1,0 +1,18 @@
+{
+  "name": "gts-dts-repro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ember .gts through tsdown's dts pipeline (content-tag only) — repro for sxzz/rolldown-plugin-dts#260",
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs"
+  },
+  "devDependencies": {
+    "content-tag": "^4.2.0",
+    "tsdown": "^0.22.13",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">= 24"
+  }
+}
