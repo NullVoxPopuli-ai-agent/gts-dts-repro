@@ -28,3 +28,12 @@ The fixture covers the shapes ember libraries actually have: a template-only
 component, a component value-importing another into its template, a type-only
 `.gts` → `.gts` import, and a `.ts` entry re-exporting values and types from
 `.gts` modules.
+
+## Bonus: can the tsc/volar path infer unannotated exports?
+
+No — `node inference-test.mjs` exports a `<template>` component **without** a
+type annotation through the `volar` setup (ember-source types wired in). The
+declaration comes out as `declare const Plain: boolean;` — silently wrong. So
+annotations (the isolatedDeclarations discipline) remain required either way;
+template-aware inference would need glint's volar language plugins, not just
+extension mapping.

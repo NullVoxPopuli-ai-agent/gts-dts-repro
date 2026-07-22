@@ -8,7 +8,9 @@
     "repro": "node repro.mjs"
   },
   "devDependencies": {
+    "@glimmer/component": "^2.1.1",
     "content-tag": "^4.2.0",
+    "ember-source": "~7.0.0",
     "tsdown": "^0.22.13",
     "typescript": "^6.0.3"
   },

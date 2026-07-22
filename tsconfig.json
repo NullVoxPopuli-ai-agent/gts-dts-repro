@@ -3,10 +3,19 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "target": "esnext",
-    "lib": ["esnext", "dom"],
+    "lib": [
+      "esnext",
+      "dom"
+    ],
     "declaration": true,
     "strict": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "types": [
+      "ember-source/types"
+    ]
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "src-inf"
+  ]
 }
