@@ -23,6 +23,17 @@ for (const [p, c] of Object.entries(files)) {
 }
 await rm("dist-inf", { recursive: true, force: true });
 
+const gtsPlugin = {
+  name: "gts:content-tag",
+  transform: {
+    order: "pre",
+    filter: { id: GTS },
+    handler(code, id) {
+      return { code: processor.process(code, { filename: id }).code, moduleType: "ts" };
+    },
+  },
+};
+
 await build({
   config: false,
   entry: ["src-inf/index.ts"],
@@ -32,18 +43,16 @@ await build({
   report: false,
   external: [/^@ember\//, /^@glimmer\//],
   plugins: [{
-    name: "gts:content-tag",
-    transform: {
-      order: "pre",
-      filter: { id: GTS },
-      handler(code, id) {
-        return { code: processor.process(code, { filename: id }).code, moduleType: "ts" };
-      },
+    name: "prepend",
+    options(opt) {
+      opt.plugins = [gtsPlugin, opt.plugins];
     },
   }],
+
+
   dts: {
-    isolatedDeclarations: false,
-    volarPlugins: [{
+    generator: process.argv[2] ?? "tsc",
+    customLanguages: [{
       extensionPatterns: [GTS],
       tsFileExtensionInfos: [{ extension: "gts", isMixedContent: true, scriptKind: 7 }],
       toTsFilename: (id) => id.replace(GTS, ".gts.ts"),

@@ -2,7 +2,7 @@
   "name": "gts-dts-repro",
   "version": "0.0.0",
   "private": true,
-  "description": "Ember .gts through tsdown's dts pipeline (content-tag only) — repro for sxzz/rolldown-plugin-dts#260",
+  "description": "Ember .gts through tsdown's dts pipeline (content-tag only) \u2014 repro for sxzz/rolldown-plugin-dts#260",
   "type": "module",
   "scripts": {
     "repro": "node repro.mjs"
@@ -16,5 +16,10 @@
   },
   "engines": {
     "node": ">= 24"
+  },
+  "pnpm": {
+    "overrides": {
+      "rolldown-plugin-dts": "https://pkg.pr.new/rolldown-plugin-dts@e9ffcfb"
+    }
   }
 }

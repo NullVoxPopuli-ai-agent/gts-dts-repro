@@ -6,8 +6,11 @@
 // produces, then the emitted .js/.d.ts (or the error).
 //
 //   node repro.mjs           # both variants
-//   node repro.mjs id        # dts via isolatedDeclarations (oxc) — ember's real pipeline
-//   node repro.mjs volar     # dts via tsc + volarPlugins (extensionPatterns/toTsFilename)
+//   node repro.mjs oxc       # dts via generator: "oxc" (isolated declarations) — ember's real pipeline
+//   node repro.mjs tsc       # dts via generator: "tsc"
+//
+// Both variants use `dts.customLanguages` (rolldown-plugin-dts main @ e9ffcfb,
+// via pkg.pr.new override — the volarPlugins -> customLanguages rework).
 //
 // The fixture covers the shapes ember libraries actually have:
 //   - a template-only component (badge.gts)
@@ -76,25 +79,27 @@ function gts() {
 
 const GTS = /\.gts$/;
 
-const variants = {
-  // ember's real pipeline: declarations from the bundler's module graph via
-  // oxc isolated declarations
-  id: { isolatedDeclarations: true },
-
-  // the rolldown-plugin-dts-virtual-file demo approach, applied to .gts
-  volar: {
-    isolatedDeclarations: false,
-    volarPlugins: [
-      {
-        extensionPatterns: [GTS],
-        tsFileExtensionInfos: [
-          { extension: "gts", isMixedContent: true, scriptKind: 7 /* Deferred */ },
-        ],
-        toTsFilename: (id) => id.replace(GTS, ".gts.ts"),
-      },
-    ],
-  },
+const gtsLanguage = {
+  extensionPatterns: [GTS],
+  tsFileExtensionInfos: [{ extension: "gts", isMixedContent: true, scriptKind: 7 /* Deferred */ }],
+  toTsFilename: (id) => id.replace(GTS, ".gts.ts"),
 };
+
+const variants = {
+  // ember's real pipeline: isolated declarations, no typechecker
+  oxc: { generator: "oxc", customLanguages: [gtsLanguage] },
+  tsc: { generator: "tsc", customLanguages: [gtsLanguage] },
+};
+
+// the demo's ordering pattern: make the gts transform run before dts's
+function prepend(plugin) {
+  return {
+    name: `prepend:${plugin.name}`,
+    options(opt) {
+      opt.plugins = [plugin, opt.plugins];
+    },
+  };
+}
 
 function print(title, content) {
   console.log(`\n----- ${title} -----`);
@@ -115,7 +120,7 @@ async function run(name) {
       sourcemap: false,
       report: false,
       external: [/^@ember\//],
-      plugins: [gts()],
+      plugins: [prepend(gts())],
       dts: variants[name],
     });
 

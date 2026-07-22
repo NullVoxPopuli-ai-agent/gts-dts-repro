@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  rolldown-plugin-dts: https://pkg.pr.new/rolldown-plugin-dts@e9ffcfb
+
 importers:
 
   .:
@@ -1619,8 +1622,9 @@ packages:
     resolution: {integrity: sha512-l0OE8wL34P4nJH/H2ffoaniAokM2qSmrtXHmlpvYr5AVVX8msAyW0l8NVJFDxlSK4u3Uh/f41cQheDVdnYijwQ==}
     hasBin: true
 
-  rolldown-plugin-dts@0.27.13:
-    resolution: {integrity: sha512-DeVZJbbB0ajp5q6vABqC8ZCJzxftlxbiV60Bk96GFdQaysGVpgTTVjQu0lUt4Lb+aRCtejfOixtQKDRol7IuVQ==}
+  rolldown-plugin-dts@https://pkg.pr.new/rolldown-plugin-dts@e9ffcfb:
+    resolution: {integrity: sha512-5SOMFtod+T1FQalvUMCS3cbm6VBEV4F6LTSuvhba/QqH/AoIaigOZNc670pL6sewqVywmb/NRrcaFpj7/Hb78w==, tarball: https://pkg.pr.new/rolldown-plugin-dts@e9ffcfb}
+    version: 0.27.13
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@typescript/native-preview': '*'
@@ -3671,7 +3675,7 @@ snapshots:
     dependencies:
       glob: 10.5.0
 
-  rolldown-plugin-dts@0.27.13(rolldown@1.2.0)(typescript@6.0.3):
+  rolldown-plugin-dts@https://pkg.pr.new/rolldown-plugin-dts@e9ffcfb(rolldown@1.2.0)(typescript@6.0.3):
     dependencies:
       dts-resolver: 3.0.0
       get-tsconfig: 5.0.0-beta.5
@@ -3819,7 +3823,7 @@ snapshots:
       obug: 2.1.4
       picomatch: 4.0.5
       rolldown: 1.2.0
-      rolldown-plugin-dts: 0.27.13(rolldown@1.2.0)(typescript@6.0.3)
+      rolldown-plugin-dts: https://pkg.pr.new/rolldown-plugin-dts@e9ffcfb(rolldown@1.2.0)(typescript@6.0.3)
       tinyexec: 1.2.4
       tinyglobby: 0.2.17
       tree-kill: 1.2.2
